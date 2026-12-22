@@ -1,0 +1,2 @@
+[functions.review-sync]
+verify_jwt = false

@@ -1,7 +1,7 @@
 const B=window.BOOK_DATA,C=window.BookCore,$=s=>document.querySelector(s),ids=new Set(B.posts.map(p=>p.id));
 const key='Hasina-Begum-Book:review:v1';let state={profile:'mother',reviews:{mother:{},owner:{}},last:{},width:48},storageOK=true;
 try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved){for(const role of ['mother','owner'])C.validateReview({dataset:C.dataset,version:1,profile:role,entries:saved.reviews[role]},ids,B.categories.length);state={...state,...saved}}}catch(e){storageOK=false;}
-function persist(message='স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়েছে — এই ব্রাউজারে।'){try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;$('#status').textContent=message}catch(e){storageOK=false;$('#status').textContent='ব্রাউজারে সংরক্ষণ সম্ভব হচ্ছে না। রিভিউ ডাউনলোড করে রাখুন।'}}
+function persist(message='স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়েছে — এই ব্রাউজারে।'){window.scheduleBookSync?.();try{localStorage.setItem(key,JSON.stringify(state));storageOK=true;$('#status').textContent=message}catch(e){storageOK=false;$('#status').textContent='ব্রাউজারে সংরক্ষণ সম্ভব হচ্ছে না। রিভিউ ডাউনলোড করে রাখুন।'}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=p=>({selected:state.profile==='owner'&&B.owner.selected[p.id]===true,reviewed:false,category:p.category,comment:'',updated:''});
 const entry=(p,role=state.profile)=>state.reviews[role][p.id]||{...base(p),selected:role==='owner'&&B.owner.selected[p.id]===true};
