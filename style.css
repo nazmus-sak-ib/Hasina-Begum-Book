@@ -3,3 +3,5 @@
 #sync-status{padding:12px;border-radius:6px;background:#fff3cd;font-size:15px;line-height:1.6}#sync-status[data-kind=saved]{background:#dff0df;color:#23542c}#sync-status[data-kind=error]{background:#fff0dc;color:#803c15}
 
 .mother-badge{display:block;margin-top:6px;color:#245d39;font-weight:600}
+
+#recovery-panel{padding:16px;background:#fff7df;border:1px solid #d3c28c;border-radius:8px;margin:12px 0}#recovery-panel h2{font-size:18px}#review-backup{display:block;min-height:150px;font:12px monospace;margin:12px 0}#backup-status{line-height:1.6}
